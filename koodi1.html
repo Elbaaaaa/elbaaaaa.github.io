@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esimerkkisivu</title>
+    <style>
+        body {
+            font-family: Impact, 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif, sans-serif;
+            margin: 20px;
+            background-color: #f0a9e0;
+        }
+        h1 {
+            color: #cd16a8;
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        #galleriakuva {
+            height:200px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ellan nettisivu</h1>
+
+<div>
+    <p>kuvia</p>
+    <img id="galleriakuva" src="kuvagalleria/enkeli.jpg" />
+    <button id="seuraavanappi" onclick="vaihdaKuva(1)">seuraava</button>
+    <button id="edellinennappi" onclick="vaihdaKuva(-1)">edellinen</button>
+</div>
+
+    <p>Tämä on esimerkkisivu  koodauksen johdantoon.</p>
+    <button id="nappi1">upea nappi</button>
+    <button id="nappi2">vielä upeampi nappi</button>
+    <p>Olet painanut nappia</p>
+    <p id="painallukset">0</p>
+    <p>kertaa</p>
+    <input id="input1">
+    <button id="nappi3">upeimmista upein nappi</button>
+    <p id="sana1"></p>
+    <p>kuinka monta kääpiötä oli lumikki sadussa?</p>
+    <input id="input_vastaus">
+    <button id="nappi4">lähetä vastaus</button>
+    <p id="tulos"></p>
+
+    <h2>heitäppä noppia</h2>
+    <button id="nappi5">heitä noppaaaaaaa</button>
+    <p id="luku"></p>
+
+    <button id="nappi6">heitä  upeampaa noppaaaaaaa</button><br/>
+    <img id="noppakuva" scr="n1.png" style="width: 200px;" />
+
+    <h3 Todennäköisyyslaskenta></h3>
+    <p>Heitetään 1000 kertaa lanttia.</p>
+    <button id="1000nappi">heitä lanttia</button>
+    <p>tulokset:</p>
+    <p>klaavoja enempi</p>
+    <p id="klaava"></p>
+    <p>kruunia enempi</p>
+    <p id="kruuna"></p>
+    <p>yhtä monta</p>
+    <p id="yhtamonta"></p>
+    <p>todennäköisyys saada yhtä monta</p>
+    <p id="todennakoisyysYhtämonta"></p>
+
+</body>
+<script>
+
+    var laskuri = 0;
+    var sana = "";
+    var vastaus = "";
+    var nopat = ["n1.png","n2.png","n3.png","n4.png","n5.png","n6.png"];
+    var galleriakuvat = ["enkeli.jpg", "poro.jpg", "poro2.jpg", "pukki.jpg"];
+    var kuvanumero = 0;
+    var galleriakansio = "kuvagalleria";
+
+    function vaihdaKuva(vaihdos) {
+        if (kuvanumero + vaihdos >= 0 && kuvanumero + vaihdos <= 3) { 
+            kuvanumero = kuvanumero + vaihdos;
+            document.getElementById("galleriakuva").src = galleriakansio + "/" + galleriakuvat[kuvanumero];
+        }
+    }
+
+    // JavaScript-koodi tähän
+    document.addEventListener("DOMContentLoaded", function() {
+       
+    function varinvahto() {
+        document.getElementsByTagName("body")[0].style.color = "white";
+    }
+
+    function painallus() {
+        laskuri = laskuri + 1;
+        document.getElementById("painallukset").innerHTML = laskuri;
+    }
+
+    function inputf() {
+        sana = document.getElementById("input1").value;
+        sana = sana.toUpperCase();
+        document.getElementById("sana1").innerHTML = sana;
+    }
+
+    function tarkistaVastaus() {
+        vastaus = document.getElementById("input_vastaus").value;
+        var tulos = "";
+        if (vastaus == "seitsemän"){
+            tulos = "upeaa hyvin tiedetty kääpiö";
+        }else {
+            tulos = "olet huono, et ole oikea prinsessa:)";
+        }
+        document.getElementById("tulos").innerHTML = tulos;
+        }
+
+        function satunnaisluku() {
+            var sl = Math.floor(6 * Math.random()) + 1;
+            document.getElementById("luku").innerHTML = sl;
+        }
+
+        function nopanHeitto() {
+            var sl = Math.floor(6 * Math.random());
+            document.getElementById("noppakuva").src = nopat[sl];
+
+        }
+
+        function seuraavakuva() {
+            if(kuvanumero < 3) { 
+            kuvanumero = kuvanumero + 1;
+            document.getElementById("galleriakuva").src = galleriakansio + "/" + galleriakuvat[kuvanumero];
+            }
+        }
+
+        function edellinenKuva() {
+            if(kuvanumero > 0) { 
+            kuvanumero = kuvanumero - 1;
+            document.getElementById("galleriakuva").src = galleriakansio + "/" + galleriakuvat [kuvanumero];
+            }
+        }
+
+        function vaihdaKuva(vaihdos) {
+            kuvanumero = kuvanumero + vaihdos;
+             document.getElementById("galleriakuva").src = galleriakansio + "/" + galleriakuvat [kuvanumero];
+            
+        }
+
+        function heita1000x1000() { 
+            var kruuniaEnempi = 0;
+            var klaavojaEnempi = 0;
+            var yhtapaljon = 0;
+
+            for(var j=0; j<10000; j++) { 
+            var klaava = 0;
+            var kruuna = 0;
+
+            for(var i=0; i<1000; i++) {
+               let sl = Math.floor(Math.Random() * 2);
+               if(sl == 0) {
+                   klaava++;
+               }  else {
+                   kruuna++;
+               }
+            }
+            if (klaava > kruuna) {
+                klaavojaEnempi++;
+            } else if (kruuna > klaava) {
+                kruuniaEnempi++;
+            } else {
+                yhtapaljon++;
+            }
+            }
+            document.getElementById("klaava").innerHTML = klaavaEnempi;
+            document.getElementById("kruuna").innerHTML = kruunaEnempi;
+            document.getElementById("yhtamonta").innerHTML = yhtapaljon;
+            document.getElementById("todennakoisyysYhtaMonta").innerHTML = yhtapaljon / 1000 * 100 + "%";
+        }
+    lisaaToimintoNappiin(heita1000x1000, "1000nappi");
+    lisaaToimintoNappiin(varinvahto, "nappi1");
+    lisaaToimintoNappiin(painallus, "nappi2");
+    lisaaToimintoNappiin(inputf, "nappi3");
+    lisaaToimintoNappiin(tarkistaVastaus, "nappi4");
+    lisaaToimintoNappiin(satunnaisluku, "nappi5");
+    lisaaToimintoNappiin(nopanHeitto, "nappi6");
+
+    function lisaaToimintoNappiin(toiminto, nappi, kohde){
+       var n=document.getElementById(nappi);
+       n.addEventListener("click", toiminto);
+    }
+});
+    
+</script>
+</html>
